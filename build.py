@@ -482,7 +482,7 @@ function kortRelease(r) {
     </div>
     ${r.exklusivitet ? '<p class="notering"><b>Exklusivitet gäller.</b></p>' : ''}
     <p class="notering">${esc(r.notering)}</p>
-    <div class="lankar">${gmail(r.gmail_thread)}</div>
+    <div class="lankar">${drive(r.drive_url)}${gmail(r.gmail_thread)}</div>
   </div>`;
 }
 
