@@ -1,0 +1,218 @@
+/* Designsystem hämtat från Face2Face-dashboarden. */
+:root {
+  --bg-primary: #1B1318;
+  --bg-secondary: #211D1F;
+  --border: #3a2a32;
+  --header-bg: #7D2D49;
+  --pink: #FD89B3;
+  --text: #FFFFFF;
+  /* Face2Face sätter --muted till #6F6E6E, men det ger bara 3.3:1 mot korten,
+     under kravet 4.5. Där används färgen till korta Kanban-etiketter, här till
+     11px avtalsdata och långa noteringar. Ljusare värden, samma karaktär. */
+  --muted: #B4AFB2;       /* 7.7:1 mot kort, etiketter och metadata */
+  --muted-text: #C4BFC1;  /* 9.2:1 mot kort, löptext */
+  --gron: #5DCA8A;
+  --gul:  #F0A050;
+  --rod:  #F07070;
+  --bla:  #70A0F0;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  background: var(--bg-primary); color: var(--text);
+  font-family: 'Red Hat Text', sans-serif; font-size: 15px; line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+.app { max-width: 1400px; margin: 0 auto; padding: 20px 20px 80px; }
+
+/* ===== HEADER ===== */
+.header { margin-bottom: 20px; padding-bottom: 16px; border-bottom: 2px solid var(--pink); }
+.header-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.header-logo { display: block; }
+.header-logo img { height: 16px; opacity: .85; display: block; }
+.header-user {
+  font-family: 'Red Hat Mono', monospace; font-size: 11px; background: var(--header-bg);
+  padding: 5px 10px; border-radius: 4px; text-transform: uppercase; letter-spacing: 1px;
+}
+.header-main {
+  margin: 0; font-family: 'Red Hat Mono', monospace; font-size: 30px; font-weight: 400;
+  letter-spacing: 4px; text-transform: uppercase; margin-bottom: 2px;
+}
+.header-sub {
+  font-family: 'Red Hat Display', sans-serif; font-size: 17px; font-weight: 400;
+  color: var(--muted); margin-bottom: 14px;
+}
+
+/* ===== TABS ===== */
+.tabs { display: flex; gap: 8px; margin-bottom: 22px; flex-wrap: wrap; }
+.tab-btn {
+  display: inline-block; text-decoration: none;
+  padding: 11px 16px; background: transparent; border: 1px solid var(--border);
+  border-radius: 5px; color: var(--text); font-family: 'Red Hat Mono', monospace;
+  font-size: 13px; font-weight: 600; cursor: pointer; text-transform: uppercase;
+  letter-spacing: 1px; transition: all .2s;
+}
+.tab-btn:hover { border-color: var(--pink); }
+.tab-btn.active { background: var(--pink); border-color: var(--pink); color: #000; }
+.tab-badge { font-size: 11px; opacity: .65; margin-left: 6px; }
+
+/* ===== SEKTION ===== */
+.sektion { margin-bottom: 40px; scroll-margin-top: 24px; }
+.sektion-rubrik {
+  font-family: 'Red Hat Mono', monospace; font-size: 12px; font-weight: 500;
+  color: var(--muted); margin-bottom: 16px; text-transform: uppercase;
+  letter-spacing: 1px; padding-bottom: 10px; border-bottom: 1px solid var(--border);
+}
+.sektion-rubrik b { color: var(--pink); font-weight: 600; }
+
+/* ===== KPI ===== */
+.kpi { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-bottom: 40px; }
+.kpi > a {
+  display: block; text-decoration: none; color: inherit; cursor: pointer;
+  background: var(--bg-secondary); border: 1px solid var(--border);
+  border-radius: 6px; padding: 16px 18px;
+  transition: border-color .15s, background .15s, transform .15s;
+}
+.kpi > a:hover { border-color: var(--pink); background: #2A2427; transform: translateY(-2px); }
+.kpi > a:focus-visible { outline: 2px solid var(--pink); outline-offset: 3px; }
+.kpi > a:hover .etikett { color: var(--pink); }
+.kpi .tal { font-family: 'Red Hat Mono', monospace; font-size: 28px; font-weight: 400; line-height: 1.15; }
+.kpi .etikett {
+  font-family: 'Red Hat Mono', monospace; font-size: 11.5px; color: var(--muted);
+  text-transform: uppercase; letter-spacing: .5px; margin-top: 8px; line-height: 1.5;
+}
+
+/* ===== KORT ===== */
+.lista { display: flex; flex-direction: column; gap: 12px; }
+.kort {
+  background: var(--bg-secondary); border: 1px solid var(--border);
+  border-left: 3px solid var(--muted); border-radius: 6px; padding: 18px;
+  transition: border-color .18s;
+}
+.kort:hover { border-color: var(--pink); }
+.kort.niva-rod  { border-left-color: var(--rod); }
+.kort.niva-gul  { border-left-color: var(--gul); }
+.kort.niva-gron { border-left-color: var(--gron); }
+.kort.niva-bla  { border-left-color: var(--bla); }
+.kort-topp { display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline; justify-content: space-between; }
+.kort h3 { font-size: 17px; font-weight: 500; line-height: 1.35; }
+.meta {
+  font-family: 'Red Hat Mono', monospace; font-size: 12.5px; letter-spacing: 0;
+  color: var(--muted); margin-top: 10px; line-height: 1.85;
+}
+.meta b { color: var(--text); font-weight: 400; }
+.notering { color: var(--muted-text); font-size: 14.5px; line-height: 1.65; margin-top: 12px; }
+.notering b { color: var(--gul); }
+
+/* ===== BADGE ===== */
+.badge {
+  font-family: 'Red Hat Mono', monospace; font-size: 11px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: .5px; padding: 4px 10px;
+  border-radius: 20px; border: 1px solid var(--border); white-space: nowrap;
+}
+.b-gron { border-color: var(--gron); color: var(--gron); background: rgba(93,202,138,.12); }
+.b-gul  { border-color: var(--gul);  color: var(--gul);  background: rgba(240,160,80,.12); }
+.b-rod  { border-color: var(--rod);  color: var(--rod);  background: rgba(240,112,112,.12); }
+.b-bla  { border-color: var(--bla);  color: var(--bla);  background: rgba(112,160,240,.12); }
+.b-grå  { color: var(--muted); }
+
+/* ===== RÄTTIGHETSRUTOR ===== */
+.ratt { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 14px; }
+.ratt > div { background: var(--bg-primary); border: 1px solid var(--border); border-radius: 5px; padding: 12px 14px; }
+.ratt .r-etikett {
+  font-family: 'Red Hat Mono', monospace; font-size: 11px; font-weight: 500;
+  text-transform: uppercase; letter-spacing: .5px; color: var(--pink); margin-bottom: 7px;
+}
+.ratt .r-varde { font-size: 15px; font-weight: 500; line-height: 1.45; }
+
+/* ===== ÅTGÄRD ===== */
+.atgard {
+  background: var(--bg-secondary); border: 1px solid var(--border);
+  border-left: 3px solid var(--rod); border-radius: 6px; padding: 16px 18px;
+}
+.atgard.mild { border-left-color: var(--gul); }
+.atgard h3 { font-size: 16px; font-weight: 500; }
+.atgard p { color: var(--muted-text); font-size: 14.5px; line-height: 1.6; margin-top: 8px; }
+
+
+.tab-btn:focus-visible, .chip:focus-visible, .sok input:focus-visible, .kapitel:focus-visible {
+  outline: 2px solid var(--pink); outline-offset: 3px;
+}
+
+/* ===== VERKTYG: sök + filterknappar ===== */
+.verktyg { margin-bottom: 26px; display: flex; flex-direction: column; gap: 14px; }
+.sok { position: relative; max-width: 520px; }
+.sok input {
+  width: 100%; padding: 12px 16px; background: var(--bg-secondary);
+  border: 1px solid var(--border); border-radius: 5px; color: var(--text);
+  font-family: 'Red Hat Text', sans-serif; font-size: 15px;
+}
+.sok input::placeholder { color: var(--muted); }
+.sok input:hover, .sok input:focus { border-color: var(--pink); outline: none; }
+.sok input:focus-visible { outline: 2px solid var(--pink); outline-offset: 3px; }
+.filterrad { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.filterrad .f-etikett {
+  font-family: 'Red Hat Mono', monospace; font-size: 11px; font-weight: 500;
+  text-transform: uppercase; letter-spacing: 1px; color: var(--muted);
+  min-width: 64px; margin-right: 4px;
+}
+.chip {
+  font-family: 'Red Hat Mono', monospace; font-size: 12px; font-weight: 500;
+  text-transform: uppercase; letter-spacing: .5px; color: var(--text);
+  background: transparent; border: 1px solid var(--border); border-radius: 20px;
+  padding: 7px 14px; cursor: pointer; transition: all .15s;
+}
+.chip:hover { border-color: var(--pink); }
+.chip[aria-pressed="true"] { background: var(--pink); border-color: var(--pink); color: #000; }
+.chip .n { opacity: .65; margin-left: 6px; font-size: 11px; }
+.resultat {
+  font-family: 'Red Hat Mono', monospace; font-size: 12px; color: var(--muted);
+  text-transform: uppercase; letter-spacing: .5px;
+}
+.resultat button {
+  font: inherit; text-transform: inherit; letter-spacing: inherit; color: var(--pink);
+  background: none; border: 0; cursor: pointer; text-decoration: underline; margin-left: 10px;
+}
+[hidden] { display: none !important; }
+
+/* ===== KAPITELKORT (översikten) ===== */
+.kapitel-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 12px; }
+.kapitel {
+  display: block; text-decoration: none; color: inherit; background: var(--bg-secondary);
+  border: 1px solid var(--border); border-radius: 6px; padding: 20px 22px;
+  transition: border-color .15s, background .15s, transform .15s;
+}
+.kapitel:hover { border-color: var(--pink); background: #2A2427; transform: translateY(-2px); }
+.kapitel:hover .k-namn { color: var(--pink); }
+.kapitel .k-namn {
+  font-family: 'Red Hat Mono', monospace; font-size: 12px; font-weight: 500;
+  text-transform: uppercase; letter-spacing: 1px; color: var(--muted);
+}
+.kapitel .k-tal { font-family: 'Red Hat Mono', monospace; font-size: 38px; line-height: 1.2; margin: 10px 0 4px; }
+.kapitel .k-sub { color: var(--muted-text); font-size: 14px; line-height: 1.5; }
+.kapitel.akut { border-left: 3px solid var(--rod); }
+.kapitel.varning { border-left: 3px solid var(--gul); }
+
+/* ===== LÄNKAR ===== */
+.lankar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.lankar a {
+  font-family: 'Red Hat Mono', monospace; font-size: 11.5px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: .5px; text-decoration: none;
+  color: var(--muted); border: 1px solid var(--border); border-radius: 20px;
+  padding: 6px 14px; transition: all .15s;
+}
+.lankar a:hover { color: var(--pink); border-color: var(--pink); }
+
+.tom { color: var(--muted); font-style: italic; padding: 8px 0; }
+footer {
+  margin-top: 50px; padding-top: 20px; border-top: 1px solid var(--border);
+  color: var(--muted); font-size: 13px; line-height: 1.7;
+}
+footer code { font-family: 'Red Hat Mono', monospace; font-size: 11px; }
+
+@media (max-width: 640px) {
+  .header-main { font-size: 22px; letter-spacing: 2px; }
+  .tab-btn {
+  display: inline-block; text-decoration: none; padding: 10px 16px; font-size: 11px; letter-spacing: 1px; }
+}

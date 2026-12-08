@@ -15,12 +15,24 @@ AGENTER/ASSISTENT/FILES/Shiny Admin/modellreleaser.json
 
 ```bash
 python3 build.py
-git add index.html && git commit -m "Uppdaterad översikt" && git push
+git add -A && git commit -m "Uppdaterad översikt" && git push
 ```
 
 Nedräkningarna ("4 mån kvar", "180 dgr kvar") räknas ut i webbläsaren, inte vid
 bygget. Sidan visar därför rätt antal dagar även om den inte byggts om på
 månader. Bygg bara om när innehållet faktiskt ändrats.
+
+## Sidor
+
+En sida per kapitel: `index.html` (översikt), `action.html`, `leasing.html`,
+`insurance.html`, `releases.html`, `missing.html`, `other.html`. Alla delar
+`shp.css`, `shp.js` och `data.js` (genereras av `build.py`).
+
+- Filterknappar för bolag (Alla, Concept, Ad) och för kund/motpart.
+- Fritextsök på varje kapitelsida, utan hänsyn till versaler och accenter.
+- Bolagsvalet följer med mellan sidorna via `?bolag=`.
+- Kundnamnen normaliseras i `KUND_REGLER` i `build.py`. Ny motpart som
+  hamnar fel: lägg en rad där.
 
 ## Integritet
 
